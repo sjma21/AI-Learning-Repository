@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chatbot — OpenRouter + LangSmith</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>AI Chatbot</h1>
+        <p class="subtitle">
+          Streaming · OpenRouter · LangSmith traces
+        </p>
+      </div>
+      <span id="statusPill" class="status-pill">Ready</span>
+    </header>
+
+    <main class="chat-container">
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <p class="empty-state">
+          Send a message to start. Conversation history is kept in memory for
+          multi-turn chat. Traces appear in your LangSmith project dashboard.
+        </p>
+      </div>
+
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="userInput"
+            rows="1"
+            placeholder="Message the assistant… (Enter to send, Shift+Enter for newline)"
+            aria-label="Message input"
+          ></textarea>
+          <div class="actions">
+            <button type="button" id="sendBtn">Send</button>
+            <button type="button" id="stopBtn" disabled>Stop</button>
+          </div>
+        </div>
+        <p class="hint">
+          Stop cancels the in-flight stream (AbortController). Disconnect is
+          detected server-side via <code>res.on('close')</code>.
+        </p>
+      </div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
